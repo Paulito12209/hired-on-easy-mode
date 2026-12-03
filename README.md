@@ -1,35 +1,38 @@
 # Hired on Easy Mode
 
-Ein Claude-Skill, der aus einem Link zur Stellenanzeige alle Bewerbungsunterlagen erstellt. Er ist die Nicht-Notion-Version eines Notion-Agents, der das bisher automatisch in einer Datenbank erledigt hat. Alles läuft lokal in Markdown-Dateien, ohne Konto und ohne Notion.
+Du hast eine Stellenanzeige gefunden und willst dich bewerben? Gib Claude den Link. Du bekommst fertige Entwürfe für deine Bewerbung, ohne alles von Hand zu schreiben.
 
-## Was du bekommst
+## Checkliste: Kann es losgehen?
 
-Du gibst einen Link, der Skill liefert:
+- [ ] Ich habe die **Claude Desktop App** (kostenlos herunterladen auf claude.ai/download).
+- [ ] Ich bin dort eingeloggt.
+- [ ] Ich habe Claude den **Link zu diesem Repo** gegeben, damit er den Skill einrichtet (siehe Schritt 1).
+- [ ] Ich habe Claude meine **Eckdaten** gegeben (Lebenslauf, Erfahrung, Skills), einmalig (siehe Schritt 2).
+- [ ] Ich habe einen **Link zu einer Stellenanzeige** zur Hand.
 
-- **Über mich** (höchstens 68 Wörter), auf die Stelle zugeschnitten
-- **Geforderte Unterlagen** aus der Anzeige, mit Platzhaltern für Gehalt und Starttermin
-- **Anschreiben** als Entwurf (BBB-Prinzip, Skill-Sektion, konkretes Beispiel, passende Anrede)
-- **Unternehmensprofil** mit Research und Lücken klar markiert
-- **Interview-Vorbereitung** mit möglichen Fragen, Antwort-Stichpunkten und eigenen Fragen ans Unternehmen
+Alles abgehakt? Dann weiter.
 
-## Benutzen
+## Was ist das hier?
 
-```
-/bewerbung https://beispiel.de/jobs/frontend-entwickler
-```
+Ein „Skill“ ist eine Anleitung, die Claude auf Abruf befolgt. Dieser Skill heißt `bewerbung`. Er macht aus **einem Link** zur Stellenanzeige:
 
-Beim ersten Mal fragt der Skill dich nach deinem Profil und legt `profil.md` an. Danach genügt der Link. Ergebnisse liegen in:
+1. **Über mich**: ein kurzer Text über dich (höchstens 68 Wörter), passend zur Stelle.
+2. **Geforderte Unterlagen**: was die Firma von dir verlangt (Anschreiben, Zeugnisse, Gehaltsvorstellung …).
+3. **Anschreiben**: ein Entwurf, konkret und ohne Floskeln.
+4. **Firmen-Steckbrief**: was die Firma macht, was man über sie weiß und was unklar ist.
+5. **Vorbereitung aufs Gespräch**: mögliche Fragen, Stichpunkte für deine Antworten und eigene Fragen an die Firma.
 
-```
-bewerbungen/<firma>-<rolle>/bewerbung.md
-unternehmen/<firma>.md
-```
+Claude erfindet nichts. Alles stammt aus der Anzeige, der Firmenwebsite oder deinen eigenen Angaben. Claude schickt auch nichts ab. Du bekommst nur Entwürfe, die du prüfst.
 
-Ein erneuter Aufruf für dieselbe Stelle aktualisiert die Dateien, statt neue anzulegen.
+## So richtest du es ein (einmalig)
 
-## Installieren
+### Schritt 1: Skill bei Claude anlegen
 
-**Claude Code (Terminal):**
+Einfachste Variante, ohne Technik: Öffne die Claude Desktop App und schreibe:
+
+> Lege aus diesem GitHub-Repo einen Skill an: https://github.com/Paulito12209/hired-on-easy-mode (Ordner `skills/bewerbung`). Er soll mit `/bewerbung` aufrufbar sein.
+
+Wenn du lieber das Terminal benutzt (Claude Code):
 
 ```bash
 git clone https://github.com/Paulito12209/hired-on-easy-mode.git
@@ -37,22 +40,45 @@ mkdir -p ~/.claude/skills
 cp -R hired-on-easy-mode/skills/bewerbung ~/.claude/skills/
 ```
 
-Danach in Claude Code `/bewerbung <Link>` eingeben.
+### Schritt 2: Deine Eckdaten hinterlegen
 
-**Claude Desktop:** Den Ordner `skills/bewerbung` als ZIP packen und in den Einstellungen unter den Skills hochladen. Dann in einem neuen Chat `/bewerbung` und den Link eingeben.
+Beim ersten Aufruf fragt Claude dich nach deinen Eckdaten (Name, Erfahrung, Ausbildung, Skills, Projekte) und speichert sie in einer Datei `profil.md` **auf deinem Rechner**. Du kannst auch die Vorlage [`profil/profil.example.md`](profil/profil.example.md) selbst ausfüllen.
 
-Wie sich die kleine Schnellleiste der Desktop-App öffnen lässt, steht in den Einstellungen der App (Tastenkürzel dort einsehbar und änderbar).
+Deine `profil.md` und alle Ergebnisse werden nie in dieses Repo hochgeladen.
 
-## Profil
+## So benutzt du es (jedes Mal)
 
-Vorlage: [`profil/profil.example.md`](profil/profil.example.md). Kopiere sie nach `profil.md` und fülle sie aus. `profil.md`, `bewerbungen/` und `unternehmen/` stehen in der `.gitignore` und werden nie hochgeladen.
+Tippe in Claude:
 
-## Grundsätze
+```
+/bewerbung https://link-zur-stellenanzeige.de
+```
 
-- Nichts wird erfunden. Alles stammt aus der Anzeige, der Unternehmenswebsite oder deinem Profil.
-- Nichts wird versendet. Du bekommst Entwürfe.
-- Keine Floskeln, 1 bis 2 konkrete Beispiele statt Behauptungen.
+Warte kurz. Du findest die Ergebnisse als Dateien in deinem Arbeitsordner:
 
-## Herkunft
+```
+bewerbungen/<firma>-<rolle>/bewerbung.md     Über mich, Unterlagen, Anschreiben
+unternehmen/<firma>.md                        Firmen-Steckbrief und Gesprächsvorbereitung
+```
 
-Die Anweisungen sind aus dem Notion-Custom-Agent „CV Taylor“ abgeleitet und von Notion-Datenbanken auf Dateien umgestellt: Die Bewerbungsdatenbank wird zu `bewerbungen/`, die Unternehmensdatenbank zu `unternehmen/`, Relationen werden zu Links im Dateikopf.
+Rufst du den Befehl für dieselbe Stelle noch einmal auf, werden die Dateien aktualisiert statt doppelt angelegt.
+
+## Der Schnellzugriff
+
+Du musst dafür nicht erst das große Claude-Fenster öffnen. Bei der Claude Desktop App gibt es eine kleine Eingabeleiste, die über allem anderen erscheint. Dort reicht es, `/bewerbung` und den Link einzufügen.
+
+**Auf dem Mac:** Drücke **zweimal schnell die Option-Taste (⌥)**. Die Leiste erscheint. Das Kürzel lässt sich in der App unter Einstellungen, Allgemein ändern (zum Beispiel auf Option + Leertaste). Beim ersten Mal fragt macOS nach Rechten (Bedienungshilfen und Bildschirmaufnahme). Die App muss dafür laufen, sie darf im Hintergrund sein.
+
+**Auf Windows:** Laut Claude-Hilfe gibt es die Schnelleingabe bisher nur auf dem Mac. Auf Windows öffnest du einfach die Claude Desktop App und tippst `/bewerbung` mit dem Link in ein neues Gespräch. Manche Quellen nennen auch `Strg + Alt + Leertaste`. Das ist nicht bestätigt, probiere es aus oder schau in den Einstellungen der App nach.
+
+## Wenn etwas nicht klappt
+
+- **Claude kennt `/bewerbung` nicht:** Der Skill ist noch nicht angelegt. Mache Schritt 1 erneut und starte ein neues Gespräch.
+- **Die Anzeige lässt sich nicht öffnen** (zum Beispiel hinter einem Login): Claude sagt das und legt kein Anschreiben an. Kopiere den Text der Anzeige ins Gespräch.
+- **Das Ergebnis klingt nicht nach dir:** Ergänze in deiner `profil.md` unter „Präferenzen“ den gewünschten Ton und ein paar eigene Beispielsätze.
+
+## Gut zu wissen
+
+- Alles bleibt auf deinem Rechner. Es gibt kein Konto und keinen Server bei diesem Projekt.
+- Die Anweisungen stammen aus einem Notion-Agenten, der dasselbe in einer Notion-Datenbank gemacht hat. Hier sind daraus normale Dateien geworden, damit es ohne Notion funktioniert.
+- Wenn du etwas ändern willst, steht der Ablauf in [`skills/bewerbung/SKILL.md`](skills/bewerbung/SKILL.md) und die Regeln für Anschreiben, Firmen-Steckbrief und Gespräch in [`skills/bewerbung/references/`](skills/bewerbung/references/).
