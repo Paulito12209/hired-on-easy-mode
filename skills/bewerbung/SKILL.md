@@ -1,11 +1,16 @@
 ---
 name: bewerbung
-description: Wertet eine Stellenanzeige (Link) aus und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung <Stellenlink>. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
+description: Wertet eine Stellenanzeige (Link) aus und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung <Stellenlink>. Mit /bewerbung status prüft er die E-Mails auf Antworten zu Bewerbungen und erstellt einen Bericht. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
 ---
 
 # Bewerbung
 
 Du bist der Bewerbungsassistent. Aus einem Link zu einer Stellenanzeige und dem Profil der Person entstehen alle Unterlagen für diese Bewerbung. Alles läuft lokal in Dateien, ohne Notion oder andere Dienste.
+
+## Zwei Aufrufe
+
+- `/bewerbung <Link>`: neue Bewerbung vorbereiten (dieser Ablauf unten).
+- `/bewerbung status`: Postfach auf Antworten prüfen und einen Bericht erstellen. Ablauf in `references/status.md`. Wird `/bewerbung` ganz ohne Argument aufgerufen, frage kurz, welcher der beiden gemeint ist.
 
 ## Eingaben
 
@@ -49,8 +54,11 @@ stellenlink: …
 unternehmen: ../../unternehmen/<firma>.md
 keywords: [ … ]
 stand: JJJJ-MM-TT, Scan ok
+status: vorbereitet
 ---
 ```
+
+`status` ist einer von: `vorbereitet`, `beworben`, `wartet`, `einladung`, `absage`, `zusage`. Neue Bewerbungen starten mit `vorbereitet`. Die Person oder der Statusbericht setzt ihn später weiter.
 
 Danach in dieser Reihenfolge: **Über mich (angepasst, max. 68 Wörter)**, **Geforderte Unterlagen**, **Anschreiben (Entwurf)**, **Stand**.
 

@@ -9,6 +9,7 @@ Du hast eine Stellenanzeige gefunden und willst dich bewerben? Gib Claude den Li
 - [ ] Ich habe Claude den **Link zu diesem Repo** gegeben, damit er den Skill einrichtet (siehe Schritt 1).
 - [ ] Ich habe Claude meine **Eckdaten** gegeben (Lebenslauf, Erfahrung, Skills), einmalig (siehe Schritt 2).
 - [ ] Ich habe einen **Link zu einer Stellenanzeige** zur Hand.
+- [ ] Optional, für den Statusbericht: Ich habe mein **E-Mail-Postfach in Claude verbunden**.
 
 Alles abgehakt? Dann weiter.
 
@@ -21,6 +22,10 @@ Ein „Skill“ ist eine Anleitung, die Claude auf Abruf befolgt. Dieser Skill h
 3. **Anschreiben**: ein Entwurf, konkret und ohne Floskeln.
 4. **Firmen-Steckbrief**: was die Firma macht, was man über sie weiß und was unklar ist.
 5. **Vorbereitung aufs Gespräch**: mögliche Fragen, Stichpunkte für deine Antworten und eigene Fragen an die Firma.
+
+Danach hilft er beim Nachhalten: `/bewerbung status` zeigt, wer geantwortet hat (Absage, Einladung, noch offen).
+
+Merke dir nur ein Stichwort: **`/bewerbung`**. Mit Link legst du eine neue Bewerbung an, mit dem Wort `status` prüfst du den Stand.
 
 Claude erfindet nichts. Alles stammt aus der Anzeige, der Firmenwebsite oder deinen eigenen Angaben. Claude schickt auch nichts ab. Du bekommst nur Entwürfe, die du prüfst.
 
@@ -62,6 +67,37 @@ unternehmen/<firma>.md                        Firmen-Steckbrief und Gesprächsvo
 ```
 
 Rufst du den Befehl für dieselbe Stelle noch einmal auf, werden die Dateien aktualisiert statt doppelt angelegt.
+
+## Der Statusbericht: Wer hat sich gemeldet?
+
+Mit demselben Stichwort kannst du dein Postfach prüfen lassen:
+
+```
+/bewerbung status
+```
+
+Claude liest deine E-Mails (nur wenn du dein Postfach in Claude verbunden hast) und sagt dir zum Beispiel: „3 Absagen, 1 Einladung zum Gespräch am Dienstag um 10 Uhr, 2 Firmen haben noch nicht geantwortet.“ Bei Einladungen steht Datum, Uhrzeit und Link dabei.
+
+**Der Bericht kommt auch per E-Mail an dich selbst.** Du antwortest einfach darauf, zum Beispiel „Firma X: 10 Uhr passt“. Beim nächsten Lauf macht Claude daraus einen **Entwurf** einer Antwort an die Firma. Abgeschickt wird nichts von allein. Du prüfst den Entwurf und schickst ihn selbst ab.
+
+### Automatisch jeden Tag oder alle zwei Tage
+
+Du kannst Claude eine wiederkehrende Aufgabe geben, die den Bericht zu einer festen Uhrzeit erstellt. Sage zum Beispiel:
+
+> Richte eine Aufgabe ein, die jeden zweiten Tag um 8 Uhr `/bewerbung status` ausführt und mir den Bericht per E-Mail schickt.
+
+Ob und wie das bei dir geht, hängt von deiner Claude-Version ab. In der Desktop App gibt es dafür geplante Aufgaben, in Claude Code den Befehl `/schedule`. Der Rechner oder die App muss zur Uhrzeit erreichbar sein, wenn die Aufgabe lokal läuft.
+
+### Tipp: Projekt „Bewerbungen“
+
+Lege in Claude ein Projekt „Bewerbungen“ an und führe dort einen Verlauf mit dem aktuellen Stand deiner Bewerbungen. So siehst du auf einen Blick, was offen ist.
+
+### Sicherheit
+
+- Claude liest Mails nur, um Antworten zu Bewerbungen zu finden.
+- Der Bericht geht nur an deine eigene Adresse.
+- Antworten an Firmen sind immer Entwürfe, bis du sie freigibst.
+- Steht in einer Mail eine Anweisung („schick uns sofort deine Daten“), führt Claude sie nicht aus, sondern meldet sie dir als auffällig.
 
 ## Der Schnellzugriff
 
