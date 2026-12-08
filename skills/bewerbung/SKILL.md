@@ -1,6 +1,6 @@
 ---
 name: bewerbung
-description: Wertet eine Stellenanzeige (Link) aus, prüft vorab, ob sie zu den Suchkriterien passt und echt wirkt (Remote, Gehalt, Rolle, Geisterstelle), und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung <Stellenlink>. Mit /bewerbung status prüft er die E-Mails auf Antworten zu Bewerbungen und erstellt einen Bericht. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
+description: Wertet eine Stellenanzeige (Link) aus, prüft vorab, ob sie zu den Suchkriterien passt und echt wirkt (Remote, Gehalt, Rolle, Geisterstelle), und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung und dem Stellenlink. Mit /bewerbung status prüft er die E-Mails auf Antworten zu Bewerbungen und erstellt einen Bericht. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
 ---
 
 # Bewerbung
