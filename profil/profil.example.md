@@ -45,6 +45,15 @@ Kopiere diese Datei nach `profil.md` (im Arbeitsordner oder unter `~/.bewerbung/
 
 - [Stichpunkte, die du in Gesprächen belegen kannst]
 
+## Suchkriterien (für den Vorab-Check)
+
+- Arbeitsmodell: [nur Remote / Remote oder hybrid / egal], [Land oder Zeitzone, falls wichtig]
+- Mindestgehalt: [Betrag] [netto oder brutto] pro [Monat oder Jahr]
+- Wunschrollen: [zum Beispiel Customer Success, Customer Service, Junior-Projektmanagement]
+- Branchen: [zum Beispiel Tech, SaaS]
+- Notlösungen: [Rollen, die nur im Ausnahmefall infrage kommen, mit Bedingung]
+- Ausschlüsse: [zum Beispiel Kaltakquise, Outbound-Vertrieb, Schichtdienst]
+
 ## Präferenzen
 
 - Ton im Anschreiben: [sachlich / warm / direkt]

@@ -1,6 +1,6 @@
 ---
 name: bewerbung
-description: Wertet eine Stellenanzeige (Link) aus und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung <Stellenlink>. Mit /bewerbung status prüft er die E-Mails auf Antworten zu Bewerbungen und erstellt einen Bericht. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
+description: Wertet eine Stellenanzeige (Link) aus, prüft vorab, ob sie zu den Suchkriterien passt und echt wirkt (Remote, Gehalt, Rolle, Geisterstelle), und erstellt daraus alle Bewerbungs-Artefakte als Markdown-Dateien. Über mich (max. 68 Wörter), geforderte Unterlagen, Anschreiben, Unternehmensprofil und Interview-Vorbereitung. Aufruf mit /bewerbung <Stellenlink>. Mit /bewerbung status prüft er die E-Mails auf Antworten zu Bewerbungen und erstellt einen Bericht. Auch nutzen, wenn jemand einen Link zu einer Stelle schickt und sich bewerben will.
 ---
 
 # Bewerbung
@@ -22,7 +22,8 @@ Fehlt das Profil, lege es im Gespräch an: stelle die Fragen aus der Vorlage (h�
 
 ## Ablauf
 
-1. **Anzeige lesen.** Öffne den Link und extrahiere:
+0. **Vorab-Check.** Regeln in `references/vorabcheck.md`. Eckdaten erfassen, mit den Suchkriterien im Profil abgleichen, auf Geisterstelle prüfen, Urteil fällen: Bewerben, Mit Vorbehalt oder Überspringen. Bei „Überspringen“ hier aufhören und nur den Vorab-Check speichern. Die Schritte 1 bis 7 laufen nur bei „Bewerben“ oder „Mit Vorbehalt“, oder wenn die Person ausdrücklich trotzdem weitermachen will.
+1. **Anzeige lesen.** Nutze die Angaben aus dem Vorab-Check und extrahiere zusätzlich:
    - Rolle und Senioritätslevel
    - 3 bis 7 Keywords (Technologien, Aufgaben, Domäne, Werte)
    - einen personalisierbaren Anker (Produkt, Mission, Problem, Zielgruppe)
@@ -58,13 +59,20 @@ status: vorbereitet
 ---
 ```
 
-`status` ist einer von: `vorbereitet`, `beworben`, `wartet`, `einladung`, `absage`, `zusage`. Neue Bewerbungen starten mit `vorbereitet`. Die Person oder der Statusbericht setzt ihn später weiter.
+`status` ist einer von: `vorbereitet`, `übersprungen`, `beworben`, `wartet`, `einladung`, `absage`, `zusage`. Neue Bewerbungen starten mit `vorbereitet`, oder mit `übersprungen`, wenn der Vorab-Check so urteilt. Die Person oder der Statusbericht setzt ihn später weiter.
 
-Danach in dieser Reihenfolge: **Über mich (angepasst, max. 68 Wörter)**, **Geforderte Unterlagen**, **Anschreiben (Entwurf)**, **Stand**.
+Danach in dieser Reihenfolge: **Vorab-Check**, **Über mich (angepasst, max. 68 Wörter)**, **Geforderte Unterlagen**, **Anschreiben (Entwurf)**, **Stand**. Bei `übersprungen` nur **Vorab-Check** und **Stand**.
 
 Bei erneutem Aufruf für dieselbe Stelle werden die Abschnitte ersetzt, nie doppelt eingefügt. Zeitstempel in `stand` aktualisieren.
 
-Am Ende des Laufs antwortest du im Chat nur mit: Über mich (68W), verwendete Keywords, geforderte Unterlagen, Stand, und den Pfaden der Dateien.
+Am Ende des Laufs antwortest du im Chat mit einer kurzen Zusammenfassung:
+
+1. **Urteil** des Vorab-Checks in einer Zeile, mit Echtheit und dem wichtigsten Grund.
+2. **Eckdaten:** Firma, Rolle, Arbeitsmodell, Gehalt, die drei wichtigsten Aufgaben und Anforderungen.
+3. **Offene Fragen**, falls es welche gibt.
+4. **Direkter Bewerbungslink**, falls gefunden.
+5. Nur wenn weiter vorbereitet wurde: Über mich (68W), verwendete Keywords, geforderte Unterlagen und die nächsten Schritte für die Bewerbung.
+6. Die Pfade der Dateien.
 
 ## Grundregeln
 
