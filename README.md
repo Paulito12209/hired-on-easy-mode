@@ -17,6 +17,7 @@ Alles abgehakt? Dann weiter.
 
 Ein „Skill“ ist eine Anleitung, die Claude auf Abruf befolgt. Dieser Skill heißt `bewerbung`. Er macht aus **einem Link** zur Stellenanzeige:
 
+0. **Vorab-Check**: Passt die Stelle zu deinen Suchkriterien (Remote, Mindestgehalt, Wunschrolle, Ausschlüsse)? Wirkt sie echt, oder ist es eine Geisterstelle, die gar nicht besetzt werden soll? Am Ende steht ein klares Urteil: Bewerben, Mit Vorbehalt oder Überspringen. Nur wenn es sich lohnt, entstehen die Texte.
 1. **Über mich**: ein kurzer Text über dich (höchstens 68 Wörter), passend zur Stelle.
 2. **Geforderte Unterlagen**: was die Firma von dir verlangt (Anschreiben, Zeugnisse, Gehaltsvorstellung …).
 3. **Anschreiben**: ein Entwurf, konkret und ohne Floskeln.
@@ -47,7 +48,7 @@ cp -R hired-on-easy-mode/skills/bewerbung ~/.claude/skills/
 
 ### Schritt 2: Deine Eckdaten hinterlegen
 
-Beim ersten Aufruf fragt Claude dich nach deinen Eckdaten (Name, Erfahrung, Ausbildung, Skills, Projekte) und speichert sie in einer Datei `profil.md` **auf deinem Rechner**. Du kannst auch die Vorlage [`profil/profil.example.md`](profil/profil.example.md) selbst ausfüllen.
+Beim ersten Aufruf fragt Claude dich nach deinen Eckdaten (Name, Erfahrung, Ausbildung, Skills, Projekte, dazu deine Suchkriterien wie Remote und Mindestgehalt) und speichert sie in einer Datei `profil.md` **auf deinem Rechner**. Du kannst auch die Vorlage [`profil/profil.example.md`](profil/profil.example.md) selbst ausfüllen.
 
 Deine `profil.md` und alle Ergebnisse werden nie in dieses Repo hochgeladen.
 
@@ -112,6 +113,22 @@ Du musst dafür nicht erst das große Claude-Fenster öffnen. Bei der Claude Des
 - **Claude kennt `/bewerbung` nicht:** Der Skill ist noch nicht angelegt. Mache Schritt 1 erneut und starte ein neues Gespräch.
 - **Die Anzeige lässt sich nicht öffnen** (zum Beispiel hinter einem Login): Claude sagt das und legt kein Anschreiben an. Kopiere den Text der Anzeige ins Gespräch.
 - **Das Ergebnis klingt nicht nach dir:** Ergänze in deiner `profil.md` unter „Präferenzen“ den gewünschten Ton und ein paar eigene Beispielsätze.
+
+## Woran der Vorab-Check Geisterstellen erkennt
+
+Ein Teil der Stellenanzeigen ist nicht ernst gemeint: Die Firma hat intern schon jemanden, sammelt nur Lebensläufe oder testet den Markt. Der Check achtet deshalb auf:
+
+- **Alter der Anzeige:** Monatelang offene Stellen sind verdächtig.
+- **Firmenseite:** Steht die Stelle auch auf der Karriereseite der Firma? Wenn ja, bekommst du diesen direkten Link. Dort solltest du dich bewerben, nicht über Jobbörsen.
+- **Wiederholte Anzeigen** und **Vermittler**, bei denen die eigentliche Firma nicht genannt wird.
+- **Vage Anzeigen** ohne klare Aufgaben.
+- **Betrugsmerkmale** wie Zahlungen oder Ausweisdaten vor dem Gespräch. Dann warnt Claude sofort.
+
+## Wo man gute Stellen findet
+
+- Direkt im Bewerbungssystem der Firmen. Adressen wie `jobs.lever.co/…`, `job-boards.greenhouse.io/…`, `jobs.ashbyhq.com/…`, `….jobs.personio.de` oder `join.com/companies/…` gehören direkt dem Arbeitgeber.
+- Remote-Jobbörsen wie Working Nomads oder Remotive zum Finden, beworben wird dann über die Firmenseite.
+- Jobportale von Investoren, auf denen deren Startups ihre Stellen listen.
 
 ## Gut zu wissen
 
